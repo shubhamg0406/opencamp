@@ -31,7 +31,7 @@ OpenCamp is a zero-cost, desktop-first hobby web app for exploring public campgr
 - Area pages ("Camping near Banff") for 26 destinations in Canada and the U.S.
 - Vercel endpoints for official RIDB campground metadata, hosted watch storage, and email confirmations
 - A cached map endpoint that paginates the official RIDB campground catalog and adds Parks Canada and BC Parks coordinates
-- A Canada directory from Parks Canada, BC Parks and Nova Scotia lists, with a few example parks elsewhere and a plain note that the list is partial
+- A Canada directory from Parks Canada, BC Parks, Nova Scotia and Quebec lists, with a few example parks elsewhere and a plain note that the list is partial
 - State park campgrounds from Washington's and Michigan's own open data
 - A safe integration-status endpoint that never exposes keys
 - Vercel static deployment configuration
@@ -65,7 +65,7 @@ npx serve dist
 | Official campground metadata | [Recreation.gov RIDB](https://ridb.recreation.gov/) | `RIDB_API_KEY` | Recommended |
 | Washington and Michigan state parks | [Washington State Parks](https://geo.wa.gov/) and [Michigan DNR](https://gis-michigan.opendata.arcgis.com/) open data | None | Included |
 | Canadian federal campgrounds | [Parks Canada Open Data](https://open.canada.ca/data/en/dataset/1f5d6e5a-5d40-4c3d-8c4a-5bb54ac5233a) | None | Included |
-| BC and Nova Scotia provincial parks | [BC Parks](https://bcparks.ca/) and [Nova Scotia open data](https://data.novascotia.ca/d/c6mf-qy4u) | None | Included; other provinces are partial |
+| BC, Nova Scotia and Quebec campgrounds | [BC Parks](https://bcparks.ca/), [Nova Scotia open data](https://data.novascotia.ca/d/c6mf-qy4u) and [Données Québec](https://www.donneesquebec.ca/recherche/dataset/sit-quebec-campings) | None | Included; other provinces are partial |
 | Live availability search | Recreation.gov and connected government reservation systems | `RIDB_API_KEY` for U.S. federal directory discovery | Included |
 | Canadian availability | Links to each operator's booking search | None | Included |
 | Canadian openings seen earlier | [CampSage public API](https://campsage.app/camp/api) | `CAMPSAGE_FEED=on` | Optional, off by default |
@@ -88,12 +88,15 @@ No live OpenStreetMap search runs. Each place comes from its government's own li
 | Canada, federal | Parks Canada open data | Every province with a national park campground in the layer |
 | British Columbia | BC Parks catalogue and park coordinates | 467 |
 | Nova Scotia | Provincial open data, camping parks only | 20 |
+| Quebec | [Tourism ministry's list](https://www.donneesquebec.ca/recherche/dataset/sit-quebec-campings), saved copy in `api/_data` | 1021, private and municipal included |
 | Other provinces and territories | None that OpenCamp can use yet | 1 to 3 example parks each, marked "Example" |
 | Washington | State Parks campsite layer, grouped by park | 74 |
 | Michigan | DNR recreation search points, campgrounds only | 312 |
 | Wisconsin, Maryland and other states | None | None; the operator's site is linked where OpenCamp knows it |
 
-The app says a list is partial wherever it is. Private campgrounds aren't listed. A list that doesn't load is reported and is never shown as "no campgrounds".
+The app says a list is partial wherever it is. Private campgrounds are listed only in Quebec. A list that doesn't load is reported and is never shown as "no campgrounds".
+
+Quebec's live feed is too slow to read on a visit, so the app ships a shortened copy. To refresh it, download the CSV from the page above, run `node scripts/build-quebec-list.mjs <file.csv> <download date>`, and change the saved date in `src/App.jsx` and `api/canada-campgrounds.js`. The data is © Ministère du Tourisme du Québec under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), not this project's MIT licence. OpenCamp kept only names, towns, positions and websites, put names in lower case, and left out places with no campsites.
 
 To add a source, append an entry to `PLACE_LISTS` in `api/_providers/place-lists.js`. Earlier entries win when two lists hold the same place, so official lists go first. A new U.S. state also goes in `src/lib/placeLists.js`.
 

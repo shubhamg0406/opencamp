@@ -45,6 +45,10 @@ await expectJson("/api/canada-campgrounds?source=provincial&province=NS&limit=1"
   if (body.pagination?.total < 10 || !body.facilities?.[0]?.officialRecord) throw new Error("The Nova Scotia list is unavailable.");
 });
 
+await expectJson("/api/canada-campgrounds?source=provincial&province=QC&limit=1", (body) => {
+  if (!(body.pagination?.total > 900)) throw new Error("The Quebec list is missing.");
+});
+
 await expectJson("/api/canada-campgrounds?source=federal&limit=1", (body) => {
   if (!body.facilities?.length || !body.facilities.every((record) => record.officialRecord)) throw new Error("Official Parks Canada data is unavailable.");
   const coverageCounts = body.coverage?.curatedProvincialCounts || {};

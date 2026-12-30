@@ -48,7 +48,7 @@ export default async function handler(request, response) {
       unitedStatesFederal: process.env.RIDB_API_KEY ? "RIDB official metadata + Recreation.gov live availability" : "RIDB key required; no substitute records",
       unitedStatesState: "State parks from Washington's and Michigan's open data; no list for other states",
       canadaFederal: `Parks Canada official directory + links to its booking search${feedEnabled() ? " + openings seen earlier by CampSage" : ""}`,
-      canadaProvincial: `BC Parks and Nova Scotia open data, a partial list elsewhere + links to official booking searches${feedEnabled() ? " + openings seen earlier by CampSage" : ""}`,
+      canadaProvincial: `BC Parks, Nova Scotia and Quebec open data, a partial list elsewhere + links to official booking searches${feedEnabled() ? " + openings seen earlier by CampSage" : ""}`,
       weather: "Open-Meteo",
     },
     costs: {

@@ -877,6 +877,7 @@ function SiteFooter({ navigate, feedOn }) {
         {" "}<a href="https://open.canada.ca/" target="_blank" rel="noreferrer">Parks Canada open data</a>,
         {" "}<a href="https://bcparks.ca/" target="_blank" rel="noreferrer">BC Parks</a>,
         {" "}<a href="https://data.novascotia.ca/d/c6mf-qy4u" target="_blank" rel="noreferrer">Nova Scotia</a>,
+        {" "}<a href="https://www.donneesquebec.ca/recherche/dataset/sit-quebec-campings" target="_blank" rel="noreferrer">Ministère du Tourisme du Québec</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, shortened, saved December 29, 2026),
         {" "}<a href="https://geo.wa.gov/" target="_blank" rel="noreferrer">Washington State Parks</a> and the
         {" "}<a href="https://gis-michigan.opendata.arcgis.com/" target="_blank" rel="noreferrer">Michigan DNR</a>. Lists for other provinces are partial. The map is © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors. Forecasts by
         {" "}<a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Watches, cell reports and tips stay in this browser. If you ask for an email alert, OpenCamp keeps your address and that alert until two days after your stay, or until you remove it.
@@ -1068,7 +1069,7 @@ function ListView({
       .catch(() => undefined);
     load(`/api/map-campgrounds?${parameters.toString()}`);
     // The official index covers only Parks Canada and BC Parks. Other provinces come from their own list, or a few examples where there is none.
-    if (CANADIAN_PROVINCES.has(stateFilter) && stateFilter !== "BC") load(`/api/canada-campgrounds?source=provincial&province=${stateFilter}&limit=300`);
+    if (CANADIAN_PROVINCES.has(stateFilter) && stateFilter !== "BC") load(`/api/canada-campgrounds?source=provincial&province=${stateFilter}&limit=1500`);
     return () => controller.abort();
   }, [scanReady, stateFilter, status, usStateCodes]);
 
@@ -1215,7 +1216,7 @@ function ListView({
                     <div className="place-actions">
                       {place.detail && <button onClick={() => openDetails(place.detail)}>Details <ChevronRight size={13} /></button>}
                       <OfficialCheck record={place} />
-                      {place.bookingUrl && officialCheck(place)?.url !== place.bookingUrl && <a href={place.bookingUrl} target="_blank" rel="noreferrer">{place.source === "provincial" ? "Website" : "Official page"} <ExternalLink size={12} /></a>}
+                      {place.bookingUrl && officialCheck(place)?.url !== place.bookingUrl && <a href={place.bookingUrl} target="_blank" rel="noreferrer">{["provincial", "other"].includes(place.source) ? "Website" : "Official page"} <ExternalLink size={12} /></a>}
                       {!CANADIAN_PROVINCES.has(place.state) && <button
                         className="place-watch"
                         onClick={() => createWatch({ ...place, region: place.state }, { siteType: siteTypeFilter, minimumSites })}
@@ -1542,7 +1543,7 @@ function DirectoryView({
       <header className="directory-heading">
         <p className="section-kicker">Free campground index</p>
         <h1>Browse campgrounds across the U.S. and Canada</h1>
-        <p>Places from official government lists. Every row links to the operator. Where OpenCamp has no list for a province or state, it says so.</p>
+        <p>Places from official government lists. Rows link to the operator where a website is known. Where OpenCamp has no list for a province or state, it says so.</p>
       </header>
 
       <section className="directory-controls" aria-label="Directory filters">
@@ -1585,7 +1586,7 @@ function DirectoryView({
 
       <div className="directory-source-note">
         <div><span className={`source-light ${mode === "loading" ? "loading" : ""}`} /> <strong>{mode === "loading" ? "Loading public sources…" : `${total.toLocaleString()} ${total === 1 ? "campground" : "campgrounds"}`}</strong></div>
-        <p>{country === "CA" ? "Parks Canada, BC Parks and Nova Scotia rows come from official lists. Other provinces and territories are partial: only a few of their parks are shown. None of these rows is a live opening." : source === "federal" ? officialConnected ? "Connected to the official federal RIDB directory." : "The federal directory needs the configured RIDB key; no substitute records are shown." : LISTED_STATES.has(state) ? "Federal rows come from RIDB. State park rows come from the state's own open data." : "Federal rows come from RIDB. OpenCamp has official state park lists for Washington and Michigan only."}</p>
+        <p>{country === "CA" ? "Parks Canada, BC Parks, Nova Scotia and Quebec rows come from official lists. Other provinces and territories are partial: only a few of their parks are shown. None of these rows is a live opening." : source === "federal" ? officialConnected ? "Connected to the official federal RIDB directory." : "The federal directory needs the configured RIDB key; no substitute records are shown." : LISTED_STATES.has(state) ? "Federal rows come from RIDB. State park rows come from the state's own open data." : "Federal rows come from RIDB. OpenCamp has official state park lists for Washington and Michigan only."}</p>
       </div>
 
       <section className="directory-results" id="directory-results" aria-live="polite">
@@ -1701,7 +1702,7 @@ function MapView({
       requests.push(fetch(`/api/us-campgrounds?source=state&state=${encodeURIComponent(stateFilter)}&limit=500`, { signal: controller.signal })
         .then((response) => response.ok ? response.json() : Promise.reject(new Error("State park list unavailable"))));
     } else if (showOtherCampgrounds && country === "CA" && stateFilter !== "BC") {
-      requests.push(fetch(`/api/canada-campgrounds?source=provincial&province=${encodeURIComponent(stateFilter)}&limit=500`, { signal: controller.signal })
+      requests.push(fetch(`/api/canada-campgrounds?source=provincial&province=${encodeURIComponent(stateFilter)}&limit=1500`, { signal: controller.signal })
         .then((response) => response.ok ? response.json() : Promise.reject(new Error("Provincial park list unavailable"))));
     }
 
@@ -1723,7 +1724,7 @@ function MapView({
             state: record.state || record.province || (isAllRegions ? "" : stateFilter),
             lat: latitude,
             lng: longitude,
-            bookingUrl: record.officialUrl || record.reservationUrl || record.sourceUrl || "https://www.recreation.gov/",
+            bookingUrl: record.officialUrl || record.reservationUrl || record.sourceUrl || (country === "CA" ? "" : "https://www.recreation.gov/"),
             directoryOnly: true,
             directorySource: record.source || "federal",
             organization: record.organization || "",
@@ -1923,6 +1924,7 @@ function MapView({
       state: "#f0a24b",
       provincial: "#f0a24b",
       "bc-parks": "#f0a24b",
+      other: "#a77be6",
     };
     const color = colors[campground.directorySource] || "#7f958a";
     return campground.liveAvailability || campground.seenEarlier
@@ -1937,6 +1939,7 @@ function MapView({
     if (campground.directorySource === "canada-federal") return "Parks Canada";
     if (campground.directorySource === "bc-parks") return "BC Parks";
     if (["state", "provincial"].includes(campground.directorySource)) return "State / provincial park";
+    if (campground.directorySource === "other") return "Private, municipal or other campground";
     return "Recreation.gov RIDB";
   };
 
@@ -2192,6 +2195,7 @@ function MapView({
       <div className="map-legend">
         <p><span className="green" /> Parks Canada</p>
         <p><span className="orange" /> Provincial / state</p>
+        {stateFilter === "QC" && <p><span className="purple" /> Private, municipal or other</p>}
         <p><span className="blue" /> U.S. federal</p>
         {!canadian && <p><span className="full" /> Checked and full — watch it</p>}
         <small>{canadian
@@ -2569,16 +2573,17 @@ function DetailView({ alerts, campground, allCampgrounds, navigate, openDetails,
 
 function DirectoryRow({ record, country }) {
   const check = useOfficialCheck(record);
-  const badge = record.curatedFallback ? "Example" : ["provincial", "state"].includes(record.source) ? record.officialRecord ? record.organization : "Example" : country === "CA" ? "Parks Canada" : "RIDB";
+  const badge = record.curatedFallback ? "Example" : ["provincial", "state", "other"].includes(record.source) ? record.officialRecord ? record.organization : "Example" : country === "CA" ? "Parks Canada" : "RIDB";
   return (
     <div className="directory-row">
-      <a href={record.officialUrl} target="_blank" rel="noreferrer">
+      {/* Some registered campgrounds have no website. */}
+      <a href={record.officialUrl || undefined} target="_blank" rel="noreferrer">
         <strong>{record.name}</strong>
         <small>{record.parent || record.organization}</small>
       </a>
       {check?.bookable && <a className="directory-check" href={check.url} title={check.note} target="_blank" rel="noreferrer">Check availability</a>}
       <span className={`directory-source-badge ${badge === "Example" ? "community" : "official"}`}>{badge}</span>
-      <ExternalLink size={14} />
+      {record.officialUrl ? <ExternalLink size={14} /> : <span />}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 // Official state and provincial campground lists. Each is a government open-data service, read when a
-// visitor asks for that region and cached. To add a source, append an entry: earlier entries win when
+// visitor asks for that region and cached, or a saved copy in api/_data when the service is too slow. To add a source, append an entry: earlier entries win when
 // two lists hold the same place. An entry must cover its region only, and name its publisher.
 import { fetchBcParks } from "./bc-parks-places.js";
 
@@ -94,9 +94,25 @@ async function fetchMichigan() {
   });
 }
 
+/** A saved copy, because the live feed is 11 MB and takes 18 seconds. It lists private and municipal campgrounds too. */
+async function readQuebec() {
+  const { QUEBEC_CAMPGROUNDS } = await import("../_data/quebec-campgrounds.js");
+  return QUEBEC_CAMPGROUNDS.map(([id, name, town, latitude, longitude, website, sepaq]) => ({
+    id,
+    name,
+    parent: `Registered campground · ${town}`,
+    organization: sepaq ? "Sépaq" : "Quebec list",
+    officialUrl: website || (sepaq ? "https://www.sepaq.com/en/reservation/camping" : ""),
+    latitude,
+    longitude,
+    ...(sepaq ? {} : { source: "other" }),
+  }));
+}
+
 export const PLACE_LISTS = [
   { region: "BC", publisher: "BC Parks", url: "https://bcparks.ca/", fetch: async () => (await fetchBcParks()).records },
   { region: "NS", publisher: "Province of Nova Scotia", url: "https://data.novascotia.ca/d/c6mf-qy4u", fetch: fetchNovaScotia },
+  { region: "QC", publisher: "Ministère du Tourisme du Québec", url: "https://www.donneesquebec.ca/recherche/dataset/sit-quebec-campings", fetch: readQuebec },
   { region: "WA", publisher: "Washington State Parks and Recreation Commission", url: "https://geo.wa.gov/", fetch: fetchWashington },
   { region: "MI", publisher: "Michigan Department of Natural Resources", url: "https://gis-michigan.opendata.arcgis.com/", fetch: fetchMichigan },
 ];
@@ -133,7 +149,7 @@ export async function officialPlaces(region, source) {
   return {
     lists: settled.filter(({ status }) => status === "fulfilled").map(({ value }) => value
       .filter((record) => record.name)
-      .map((record) => ({ ...record, source, officialRecord: true, communityMaintained: false }))),
+      .map((record) => ({ source, ...record, officialRecord: true, communityMaintained: false }))),
     publishers: lists.map(({ publisher, url }) => ({ publisher, url })),
     warnings: settled.flatMap(({ status }, index) => (status === "rejected" ? [`The ${lists[index].publisher} list didn't load.`] : [])),
   };

@@ -34,7 +34,7 @@ export default async function handler(request, response) {
   const source = ["all", "federal", "provincial", "private"].includes(String(request.query?.source)) ? String(request.query.source) : "all";
   const province = String(request.query?.province || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2);
   const query = String(request.query?.q || "").trim().toLocaleLowerCase("en-CA").slice(0, 80);
-  const limit = Math.min(Math.max(Number.parseInt(request.query?.limit, 10) || 24, 1), 500);
+  const limit = Math.min(Math.max(Number.parseInt(request.query?.limit, 10) || 24, 1), 1500);
   const offset = Math.max(Number.parseInt(request.query?.offset, 10) || 0, 0);
   console.log(JSON.stringify({ level: "info", message: "Canadian directory query started", route: "/api/canada-campgrounds", requestId, source, province, limit, offset }));
 
@@ -66,7 +66,7 @@ export default async function handler(request, response) {
     pagination: { total: filtered.length, limit, offset },
     warnings,
     coverage: {
-      // Private campgrounds are in no official list, and most provinces publish none for their own parks.
+      // Only Quebec lists private campgrounds, and most provinces publish nothing for their own parks.
       partial: source !== "federal",
       listedProvinces: PLACE_LISTS.map(({ region }) => region).filter((region) => PROVINCES.includes(region)),
       curatedProvincialCounts: CURATED_PROVINCIAL_COUNTS,
@@ -74,6 +74,8 @@ export default async function handler(request, response) {
     requiresProvinceForProvincial: !province && source !== "federal",
     notice: examples.length
       ? "This list is partial. OpenCamp has no complete official list for this province or territory, so it shows only a few of its parks. Use the operator's own site for the rest. Nothing here shows live availability."
-      : "Places come from Parks Canada, BC Parks and Nova Scotia's official lists. Other provinces and territories are partial, and private campgrounds aren't included. Nothing here shows live availability, so verify details with the operator.",
+      : province === "QC"
+        ? "Places come from Parks Canada and the Quebec tourism ministry's list of registered campgrounds, saved December 29, 2026. It includes private and municipal campgrounds. Nothing here shows live availability, so verify details with the operator."
+        : "Places come from the official lists of Parks Canada, BC Parks, Nova Scotia and Quebec. Other provinces and territories are partial, and private campgrounds are listed only in Quebec. Nothing here shows live availability, so verify details with the operator.",
   });
 }

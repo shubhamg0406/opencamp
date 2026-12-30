@@ -206,6 +206,7 @@ a { color: inherit; }
 .map-legend .orange { border: 2px solid var(--orange); }
 .map-legend .green { background: var(--green); }
 .map-legend .blue { background: var(--blue); }
+.map-legend .purple { background: #a77be6; }
 .map-legend .full { border: 2px solid #b4624a; background: #2a1a16; }
 .map-legend small { display: block; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); color: #6d8377; font-size: 9px; }
 .map-actions { position: absolute; z-index: 500; right: 14px; bottom: 13px; display: grid; gap: 9px; }
