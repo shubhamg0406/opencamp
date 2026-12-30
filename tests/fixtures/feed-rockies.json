@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "generated_utc": "2027-01-04T12:00:00Z",
+ "data_checked_utc": "2027-01-04T03:00:00Z",
+ "caveat": "Invented for tests. Openings change; confirm at book_url.",
+ "attribution": "Invented attribution for tests (https://feed.example).",
+ "query": {
+  "lat": 51.2,
+  "lng": -115.6,
+  "radius_mi": 60.0,
+  "limit": 50,
+  "nights": 2,
+  "ev": null,
+  "evr": null
+ },
+ "count": 3,
+ "results": [
+  {
+   "id": "test-1",
+   "name": "Made-up Lake Campground",
+   "region": "Parks Canada · Test Range",
+   "state": "AB",
+   "lat": 51.31,
+   "lng": -115.72,
+   "distance_mi": 8.4,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-04",
+     "nights": 2
+    },
+    {
+     "start": "2027-01-05",
+     "nights": 9
+    },
+    {
+     "start": "2027-01-06",
+     "nights": 8
+    },
+    {
+     "start": "2027-01-07",
+     "nights": 11
+    },
+    {
+     "start": "2027-01-09",
+     "nights": 4
+    },
+    {
+     "start": "2027-01-11",
+     "nights": 5
+    }
+   ],
+   "book_url": "https://reservation.pc.gc.ca/create-booking/results?resourceLocationId=-900001&mapId=-900006&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-1",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 51.3211,
+     "lng": -115.7089,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 51.3322,
+     "lng": -115.6978,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T09:00:00Z"
+  },
+  {
+   "id": "test-2",
+   "name": "Pretend Mountain Campground",
+   "region": "Parks Canada · Test Range",
+   "state": "AB",
+   "lat": 51.23456,
+   "lng": -115.65432,
+   "distance_mi": 3.1,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-06",
+     "nights": 14
+    },
+    {
+     "start": "2027-01-07",
+     "nights": 6
+    },
+    {
+     "start": "2027-01-08",
+     "nights": 3
+    },
+    {
+     "start": "2027-01-10",
+     "nights": 7
+    },
+    {
+     "start": "2027-01-12",
+     "nights": 2
+    },
+    {
+     "start": "2027-01-14",
+     "nights": 4
+    }
+   ],
+   "book_url": "https://reservation.pc.gc.ca/create-booking/results?resourceLocationId=-900002&mapId=-900007&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-2",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 51.24566,
+     "lng": -115.64322,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 51.25676,
+     "lng": -115.63212,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T08:00:00Z"
+  },
+  {
+   "id": "test-3",
+   "name": "Imaginary River Provincial Recreation Area",
+   "region": "Alberta · Test Foothills",
+   "state": "AB",
+   "lat": 51.05432,
+   "lng": -115.01234,
+   "distance_mi": 27.2,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-08",
+     "nights": 2
+    },
+    {
+     "start": "2027-01-18",
+     "nights": 2
+    }
+   ],
+   "book_url": "https://shop.albertaparks.ca/camping/imaginary-river/r/campgroundDetails.do?contractCode=TEST&parkId=900003",
+   "detail_url": "https://feed.example/site/test-3",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 51.06542,
+     "lng": -115.00124,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 51.07652,
+     "lng": -114.99014,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T03:00:00Z"
+  }
+ ]
+}

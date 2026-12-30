@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["yul1"],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/client",
+  "functions": {
+    "api/canada-campgrounds.js": {
+      "maxDuration": 60
+    },
+    "api/us-campgrounds.js": {
+      "maxDuration": 60
+    },
+    "api/map-campgrounds.js": {
+      "maxDuration": 60
+    },
+    "api/live-availability.js": {
+      "maxDuration": 60
+    },
+    "api/map-layers.js": {
+      "maxDuration": 30
+    },
+    "api/activities.js": {
+      "maxDuration": 60
+    },
+    "api/scan-watches.js": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    { "path": "/api/scan-watches", "schedule": "0 13 * * *" }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

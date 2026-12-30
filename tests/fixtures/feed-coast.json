@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "generated_utc": "2027-01-04T12:00:00Z",
+ "data_checked_utc": "2027-01-04T02:00:00Z",
+ "caveat": "Invented for tests. Openings change; confirm at book_url.",
+ "attribution": "Invented attribution for tests (https://feed.example).",
+ "query": {
+  "lat": 49.3,
+  "lng": -123.1,
+  "radius_mi": 100.0,
+  "limit": 50,
+  "nights": 2,
+  "ev": null,
+  "evr": null
+ },
+ "count": 4,
+ "results": [
+  {
+   "id": "test-21",
+   "name": "Example Cove Provincial Park",
+   "region": "BC · Test Coast",
+   "state": "BC",
+   "lat": 49.61234,
+   "lng": -123.31234,
+   "distance_mi": 23.6,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-05",
+     "nights": 3
+    },
+    {
+     "start": "2027-01-12",
+     "nights": 10
+    }
+   ],
+   "book_url": "https://camping.bcparks.ca/create-booking/results?resourceLocationId=-900021&mapId=-900026&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-21",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 49.62344,
+     "lng": -123.30124,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 49.63454,
+     "lng": -123.29014,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T06:30:00Z"
+  },
+  {
+   "id": "test-22",
+   "name": "Invented Peak Provincial Park",
+   "region": "BC · Test Coast",
+   "state": "BC",
+   "lat": 49.91234,
+   "lng": -122.91234,
+   "distance_mi": 43.1,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-06",
+     "nights": 20
+    }
+   ],
+   "book_url": "https://camping.bcparks.ca/create-booking/results?resourceLocationId=-900022&mapId=-900027&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-22",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 49.92344,
+     "lng": -122.90124,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 49.93454,
+     "lng": -122.89014,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T05:30:00Z"
+  },
+  {
+   "id": "test-23",
+   "name": "Nowhere Bay State Park",
+   "region": "Washington · Test Sound",
+   "state": "WA",
+   "lat": 48.51234,
+   "lng": -122.51234,
+   "distance_mi": 60.5,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-04",
+     "nights": 13
+    },
+    {
+     "start": "2027-01-08",
+     "nights": 6
+    }
+   ],
+   "book_url": "https://washington.goingtocamp.com/create-booking/results?resourceLocationId=-900023&mapId=-900028&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-23",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 48.52344,
+     "lng": -122.50124,
+     "straight_line": true
+    }
+   },
+   "checked_utc": "2027-01-04T04:30:00Z"
+  },
+  {
+   "id": "test-24",
+   "name": "Placeholder Pass State Park",
+   "region": "Washington · Test Sound",
+   "state": "WA",
+   "lat": 48.41234,
+   "lng": -122.71234,
+   "distance_mi": 63.8,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-07",
+     "nights": 15
+    }
+   ],
+   "book_url": "https://washington.goingtocamp.com/create-booking/results?resourceLocationId=-900024&mapId=-900029&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-24",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 48.42344,
+     "lng": -122.70124,
+     "straight_line": true
+    }
+   },
+   "checked_utc": "2027-01-04T02:00:00Z"
+  }
+ ]
+}

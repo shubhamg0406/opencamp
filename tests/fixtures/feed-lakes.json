@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "generated_utc": "2027-01-04T12:00:00Z",
+ "data_checked_utc": "2027-01-04T04:00:00Z",
+ "caveat": "Invented for tests. Openings change; confirm at book_url.",
+ "attribution": "Invented attribution for tests (https://feed.example).",
+ "query": {
+  "lat": 43.7,
+  "lng": -79.4,
+  "radius_mi": 200.0,
+  "limit": 50,
+  "nights": 1,
+  "ev": null,
+  "evr": null
+ },
+ "count": 4,
+ "results": [
+  {
+   "id": "test-11",
+   "name": "Fictional Highlands Provincial Park",
+   "region": "Ontario · Test Lakes",
+   "state": "ON",
+   "lat": 44.61234,
+   "lng": -78.41234,
+   "distance_mi": 80.3,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-04",
+     "nights": 12
+    },
+    {
+     "start": "2027-01-07",
+     "nights": 5
+    }
+   ],
+   "book_url": "https://reservations.ontarioparks.ca/create-booking/results?resourceLocationId=-900011&mapId=-900016&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-11",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 44.62344,
+     "lng": -78.40124,
+     "straight_line": true
+    }
+   },
+   "checked_utc": "2027-01-04T07:00:00Z"
+  },
+  {
+   "id": "test-12",
+   "name": "Quiet Example Provincial Park",
+   "region": "Ontario · Test Lakes",
+   "state": "ON",
+   "lat": 44.81234,
+   "lng": -78.31234,
+   "distance_mi": 94.0,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-05",
+     "nights": 1
+    },
+    {
+     "start": "2027-01-06",
+     "nights": 3
+    },
+    {
+     "start": "2027-01-08",
+     "nights": 8
+    }
+   ],
+   "book_url": "https://reservations.ontarioparks.ca/create-booking/results?resourceLocationId=-900012&mapId=-900017&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-12",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 44.82344,
+     "lng": -78.30124,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 44.83454,
+     "lng": -78.29014,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T06:00:00Z"
+  },
+  {
+   "id": "test-13",
+   "name": "Sample Point Provincial Park",
+   "region": "Ontario · Test Shore",
+   "state": "ON",
+   "lat": 44.21234,
+   "lng": -81.21234,
+   "distance_mi": 97.7,
+   "group_only": false,
+   "openings": [
+    {
+     "start": "2027-01-10",
+     "nights": 16
+    }
+   ],
+   "book_url": "https://reservations.ontarioparks.ca/create-booking/results?resourceLocationId=-900013&mapId=-900018&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-13",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 44.22344,
+     "lng": -81.20124,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 44.23454,
+     "lng": -81.19014,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T05:00:00Z"
+  },
+  {
+   "id": "test-14",
+   "name": "Test Arrow Group Camp",
+   "region": "Ontario · Test Lakes",
+   "state": "ON",
+   "lat": 45.21234,
+   "lng": -79.11234,
+   "distance_mi": 105.4,
+   "group_only": true,
+   "openings": [
+    {
+     "start": "2027-01-09",
+     "nights": 2
+    },
+    {
+     "start": "2027-01-15",
+     "nights": 3
+    }
+   ],
+   "book_url": "https://reservations.ontarioparks.ca/create-booking/results?resourceLocationId=-900014&mapId=-900019&bookingCategoryId=0&startDate=2027-01-04&isReserving=true&partySize=1",
+   "detail_url": "https://feed.example/site/test-14",
+   "charging": {
+    "other": {
+     "name": "Test Charger",
+     "distance_mi": 7.5,
+     "lat": 45.22344,
+     "lng": -79.10124,
+     "straight_line": true
+    },
+    "tesla": {
+     "name": "Test Fast Charger",
+     "distance_mi": 9.5,
+     "lat": 45.23454,
+     "lng": -79.09014,
+     "drive_minutes": 11
+    }
+   },
+   "checked_utc": "2027-01-04T04:00:00Z"
+  }
+ ]
+}
