@@ -117,6 +117,41 @@ export const PLACE_LISTS = [
   { region: "MI", publisher: "Michigan Department of Natural Resources", url: "https://gis-michigan.opendata.arcgis.com/", fetch: fetchMichigan },
 ];
 
+// Campgrounds mapped by OpenStreetMap volunteers, taken from Overture Maps by scripts/build-overture-lists.mjs.
+// They fill in for governments that publish no list, and never replace an official entry.
+export const OVERTURE_RELEASE = "2026-12-16.0";
+const COMMUNITY_LISTS = {
+  AB: () => import("../_data/overture/AB.js"),
+  BC: () => import("../_data/overture/BC.js"),
+  MB: () => import("../_data/overture/MB.js"),
+  NB: () => import("../_data/overture/NB.js"),
+  NL: () => import("../_data/overture/NL.js"),
+  NS: () => import("../_data/overture/NS.js"),
+  NT: () => import("../_data/overture/NT.js"),
+  ON: () => import("../_data/overture/ON.js"),
+  PE: () => import("../_data/overture/PE.js"),
+  SK: () => import("../_data/overture/SK.js"),
+  YT: () => import("../_data/overture/YT.js"),
+};
+
+export const COMMUNITY_REGIONS = Object.keys(COMMUNITY_LISTS);
+
+export async function communityPlaces(region) {
+  if (!COMMUNITY_LISTS[region]) return [];
+  return (await COMMUNITY_LISTS[region]()).default.map(([id, name, latitude, longitude, operator, website, provincial]) => ({
+    id,
+    name,
+    parent: provincial ? `${operator} · from OpenStreetMap` : "Mapped by OpenStreetMap volunteers",
+    organization: operator || "OpenStreetMap",
+    officialUrl: website,
+    latitude,
+    longitude,
+    source: provincial ? "provincial" : "other",
+    officialRecord: false,
+    communityMaintained: true,
+  }));
+}
+
 /** The words that tell one place from another, without "Provincial Park", "Campground" and the like. */
 export const plainName = (value) => slug(String(value || "")).replace(/-/g, " ")
   .replace(/\b(provincial|territorial|state|national|park|parc|campground|campgrounds|camping|campsite|terrain|recreation area|the|of|de|du|la|le)\b/g, " ")
@@ -140,6 +175,17 @@ export function mergePlaces(lists) {
     })));
   }
   return kept;
+}
+
+/** Adds volunteer-mapped places that no official list has: not the same name within 10 miles, nor anything within half a mile. */
+export function addCommunityPlaces(official, community) {
+  return [...official, ...community.filter((record) => !official.some((other) => {
+    if (!located(other)) return plainName(record.name) === plainName(other.name);
+    const apart = milesBetween(record, other);
+    if (apart >= 10) return false;
+    const [one, two] = [plainName(record.name), plainName(other.name)];
+    return apart < 0.5 || one === two || (Math.min(one.length, two.length) > 4 && (one.startsWith(`${two} `) || two.startsWith(`${one} `)));
+  }))];
 }
 
 /** Every official list for one region. A list that fails is reported, never passed off as empty. */

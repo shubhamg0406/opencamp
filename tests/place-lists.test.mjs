@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import canadaCampgroundsHandler from "../api/canada-campgrounds.js";
 import usCampgroundsHandler from "../api/us-campgrounds.js";
-import { mergePlaces, PLACE_LISTS } from "../api/_providers/place-lists.js";
+import { addCommunityPlaces, COMMUNITY_REGIONS, communityPlaces, mergePlaces, PLACE_LISTS } from "../api/_providers/place-lists.js";
 import { LISTED_STATES } from "../src/lib/placeLists.js";
+import { group, reasonToSkip } from "../scripts/build-overture-lists.mjs";
 import { quebecRecords } from "../scripts/build-quebec-list.mjs";
 
 const DEAD_HOSTS = /overpass/i;
@@ -31,15 +32,18 @@ test("the screens and the server agree on which states have a list", () => {
   assert.deepEqual(new Set(PLACE_LISTS.map(({ region }) => region).filter((region) => !provinces.has(region))), LISTED_STATES);
 });
 
-test("Nova Scotia shows its official camping parks and no hand-picked examples", async () => {
-  const { body, asked } = await call(canadaCampgroundsHandler, { source: "provincial", province: "NS" }, () => [
+test("Nova Scotia shows its official camping parks once, with volunteer-mapped places after them", async () => {
+  const { body, asked } = await call(canadaCampgroundsHandler, { source: "provincial", province: "NS", limit: "1500" }, (url) => (url.hostname !== "data.novascotia.ca" ? { features: [] } : [
     { name_full: "Five Islands Provincial Park", park_type: "Camping", the_geom: { coordinates: [-64.02, 45.39] } },
     { name_full: "Blomidon Provincial Park", park_type: "Camping", the_geom: { coordinates: [-64.35, 45.25] } },
-  ]);
-  assert.equal(asked[0].url.searchParams.get("park_type"), "Camping");
-  assert.match(asked[0].options.headers["user-agent"], /OpenCamp/);
-  assert.deepEqual(body.facilities.map(({ name }) => name), ["Blomidon Provincial Park", "Five Islands Provincial Park"]);
-  assert.ok(body.facilities.every((record) => record.officialRecord && record.source === "provincial" && !record.curatedFallback));
+  ]));
+  const request = asked.find(({ url }) => url.hostname === "data.novascotia.ca");
+  assert.equal(request.url.searchParams.get("park_type"), "Camping");
+  assert.match(request.options.headers["user-agent"], /OpenCamp/);
+  const official = body.facilities.filter((record) => record.officialRecord);
+  assert.deepEqual(official.map(({ name, source }) => [name, source]), [["Blomidon Provincial Park", "provincial"], ["Five Islands Provincial Park", "provincial"]]);
+  assert.equal(body.facilities.filter(({ name }) => /^(Blomidon|Five Islands) (Provincial|Camp)/.test(name)).length, 2);
+  assert.ok(body.facilities.every((record) => record.officialRecord || record.communityMaintained));
 });
 
 test("Quebec comes from its saved list, with private campgrounds marked as such", async () => {
@@ -69,16 +73,56 @@ test("the Quebec script reads quoted fields, tidies names and skips cabins and b
 });
 
 test("a province with no list makes no request and says its list is partial", async () => {
-  const { body, asked } = await call(canadaCampgroundsHandler, { source: "provincial", province: "ON" }, () => null);
+  const { body, asked } = await call(canadaCampgroundsHandler, { source: "provincial", province: "NU" }, () => null);
   assert.equal(asked.length, 0);
   assert.ok(body.facilities.length > 0 && body.facilities.every((record) => record.curatedFallback));
   assert.equal(body.coverage.partial, true);
   assert.match(body.notice, /This list is partial/);
 });
 
+test("volunteer-mapped places are marked as such, and official places win", async () => {
+  const { body } = await call(canadaCampgroundsHandler, { source: "all", province: "PE", limit: "1500" }, () => ({ features: [] }));
+  assert.ok(body.facilities.length >= 10 && body.facilities.every((record) => record.communityMaintained && !record.officialRecord));
+  assert.match(body.source, /OpenStreetMap contributors and Overture Maps Foundation/);
+  assert.match(body.notice, /This list is partial.*volunteers/);
+
+  const place = (name, latitude, longitude = -80) => ({ name, latitude, longitude });
+  const joined = addCommunityPlaces([place("Test Lake Provincial Park", 45)], [
+    place("Test Lake Campground", 45.05), place("Next Door Tents", 45.002), place("Test Lake Campground", 46), place("Far Camp", 45.05),
+  ]);
+  assert.deepEqual(joined.map(({ name, latitude }) => [name, latitude]), [["Test Lake Provincial Park", 45], ["Test Lake Campground", 46], ["Far Camp", 45.05]]);
+});
+
+test("every bundled OpenStreetMap record is named, placed and unique", async () => {
+  for (const region of COMMUNITY_REGIONS) {
+    const records = await communityPlaces(region);
+    assert.equal(new Set(records.map(({ id }) => id)).size, records.length, region);
+    for (const record of records) {
+      assert.ok(record.name && Number.isFinite(record.latitude) && Number.isFinite(record.longitude), record.id);
+      assert.ok(!record.officialUrl || /^https?:\/\//.test(record.officialUrl), record.id);
+    }
+  }
+});
+
+test("the Overture script leaves out pitches, private camps and unnamed or backcountry sites", () => {
+  const why = (name, tags = {}, osm = "w1@1") => reasonToSkip({ name, tags, osm });
+  assert.equal(why("Test Lake Campground"), "");
+  assert.equal(why(null), "unnamed");
+  assert.equal(why("Site 12"), "pitch");
+  assert.equal(why("Test Lake #4"), "pitch");
+  assert.equal(why("Test Scout Camp"), "private");
+  assert.equal(why("Camp Testing"), "private");
+  assert.equal(why("Test Campground", { access: "private" }), "private");
+  assert.equal(why("Test Ridge", { backcountry: "yes" }), "backcountry");
+  assert.equal(why("Test Campground (closed)"), "closed");
+  assert.equal(why("Test Campground", {}, "n1@1"), "unclear");
+  const row = (id, name, lat, weight) => ({ id, name, lat, lng: -80, website: "", weight });
+  assert.deepEqual(group([row("a", "Test Lake Campground", 45, 3), row("b", "Test Lake", 45.01, 1), row("c", "Other Campground", 45.03, 1)]).map(({ id }) => id), ["c", "a"]);
+});
+
 test("a list that fails is reported and cached only briefly", async () => {
   const canada = await call(canadaCampgroundsHandler, { source: "provincial", province: "NS" }, () => null);
-  assert.match(canada.body.warnings[0], /Nova Scotia list didn't load/);
+  assert.match(canada.body.warnings.join(" "), /Nova Scotia list didn't load/);
   assert.match(canada.headers["Cache-Control"], /s-maxage=900/);
   const michigan = await call(usCampgroundsHandler, { source: "state", state: "MI" }, () => null);
   assert.equal(michigan.body.mode, "partial-open-data");

@@ -31,7 +31,7 @@ OpenCamp is a zero-cost, desktop-first hobby web app for exploring public campgr
 - Area pages ("Camping near Banff") for 26 destinations in Canada and the U.S.
 - Vercel endpoints for official RIDB campground metadata, hosted watch storage, and email confirmations
 - A cached map endpoint that paginates the official RIDB campground catalog and adds Parks Canada and BC Parks coordinates
-- A Canada directory from Parks Canada, BC Parks, Nova Scotia and Quebec lists, with a few example parks elsewhere and a plain note that the list is partial
+- A Canada directory from Parks Canada, BC Parks, Nova Scotia and Quebec lists, with OpenStreetMap places elsewhere, with a few example parks elsewhere and a plain note that the list is partial
 - State park campgrounds from Washington's and Michigan's own open data
 - A safe integration-status endpoint that never exposes keys
 - Vercel static deployment configuration
@@ -81,7 +81,7 @@ Cell reports and camper tips are also browser-local in the hobby build. They are
 
 ### Where campground places come from
 
-No live OpenStreetMap search runs. Each place comes from its government's own list, read when someone asks for that region and cached for 12 hours:
+No live OpenStreetMap search runs. Government lists are read when someone asks for that region and cached for 12 hours. Saved copies fill the gaps:
 
 | Region | Source | Campground places on December 29, 2026 |
 | --- | --- | --- |
@@ -89,14 +89,43 @@ No live OpenStreetMap search runs. Each place comes from its government's own li
 | British Columbia | BC Parks catalogue and park coordinates | 467 |
 | Nova Scotia | Provincial open data, camping parks only | 20 |
 | Quebec | [Tourism ministry's list](https://www.donneesquebec.ca/recherche/dataset/sit-quebec-campings), saved copy in `api/_data` | 1021, private and municipal included |
-| Other provinces and territories | None that OpenCamp can use yet | 1 to 3 example parks each, marked "Example" |
+| Canada except Quebec and Nunavut | OpenStreetMap through [Overture Maps](https://overturemaps.org/), saved copy in `api/_data/overture`, marked "OpenStreetMap" | 1,677 in 11 provinces and territories, before official duplicates are removed |
+| Nunavut | None that OpenCamp can use yet | 3 example parks, marked "Example" |
 | Washington | State Parks campsite layer, grouped by park | 74 |
 | Michigan | DNR recreation search points, campgrounds only | 312 |
 | Wisconsin, Maryland and other states | None | None; the operator's site is linked where OpenCamp knows it |
 
-The app says a list is partial wherever it is. Private campgrounds are listed only in Quebec. A list that doesn't load is reported and is never shown as "no campgrounds".
+The app says a list is partial wherever it is. Volunteer-mapped places are never shown as official, and an official entry replaces them. A list that doesn't load is reported and is never shown as "no campgrounds".
 
 Quebec's live feed is too slow to read on a visit, so the app ships a shortened copy. To refresh it, download the CSV from the page above, run `node scripts/build-quebec-list.mjs <file.csv> <download date>`, and change the saved date in `src/App.jsx` and `api/canada-campgrounds.js`. The data is © Ministère du Tourisme du Québec under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), not this project's MIT licence. OpenCamp kept only names, towns, positions and websites, put names in lower case, and left out places with no campsites.
+
+#### Refreshing the Overture list
+
+The files in `api/_data/overture` are © OpenStreetMap contributors, Overture Maps Foundation, release 2026-12-16.0. They are a database under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence: anyone who shares a changed copy must keep the credit and the same licence.
+
+This is a manual step, one province at a time. Overture's files are about 33 GB, and a query over many areas at once has downloaded 12.9 GiB, so always go through the capped proxy. It cuts the connection at the limit whatever the query does. These steps were written after the first extract and haven't been run in this form.
+
+1. Start the cap in one terminal: `node scripts/capped-proxy.mjs 200 amazonaws.com`. If it stops, don't raise the limit; find out why first.
+2. In another folder, install DuckDB (`npm install @duckdb/node-api`). It must not become one of the app's dependencies. Install its `httpfs` extension before the next step, because the proxy only lets Overture's host through.
+3. Run this for one province, with its own west, south, east and north edges, once for `land_use` and once for `infrastructure`:
+
+   ```sql
+   LOAD httpfs;
+   SET http_proxy = 'http://127.0.0.1:8899';
+   SET s3_region = 'us-west-2';
+   COPY (
+     SELECT names.primary AS name, (bbox.xmin + bbox.xmax) / 2 AS lng, (bbox.ymin + bbox.ymax) / 2 AS lat,
+            sources[1].record_id AS osm, source_tags AS tags
+     FROM read_parquet('s3://overturemaps-us-west-2/release/<release>/theme=base/type=land_use/*.parquet')
+     WHERE class = 'camp_site' AND bbox.xmin BETWEEN <west> AND <east> AND bbox.ymin BETWEEN <south> AND <north>
+   ) TO 'rows.json' (FORMAT json, ARRAY true);
+   ```
+
+4. Get each province's simplified outline from Statistics Canada's [2021 boundary service](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer/0) (`where=PRUID='11'`, `outSR=4326`, `maxAllowableOffset=0.001`, `f=geojson`). All 13 are 0.7 MB together. Save them as `b11.json` and so on.
+5. Join the rows into one file, then run `node scripts/trim-overture-rows.mjs <rows.json> <borders folder> <trimmed.json>` and `node scripts/build-overture-lists.mjs <trimmed.json> <release>`. Joining matters: the last script writes only the provinces it is given.
+6. Change the release in `src/App.jsx`, `api/_providers/place-lists.js` and this page.
+
+Left out: unnamed, private, closed, group-only and backcountry sites, single pitches, places run by Parks Canada, and points with nothing but a name. Rows within 500 metres of a provincial border are dropped unless their address settles it. The outlines are from Statistics Canada, 2021 Census digital boundary files, and don't ship with the app.
 
 To add a source, append an entry to `PLACE_LISTS` in `api/_providers/place-lists.js`. Earlier entries win when two lists hold the same place, so official lists go first. A new U.S. state also goes in `src/lib/placeLists.js`.
 

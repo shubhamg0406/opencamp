@@ -887,7 +887,7 @@ test("Canadian directory requires a province before listing provincial parks", a
   }
 });
 
-test("Canadian directory combines Parks Canada with example provincial parks", async () => {
+test("Canadian directory combines Parks Canada with volunteer-mapped places", async () => {
   const previousFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
     const value = String(url);
@@ -906,21 +906,20 @@ test("Canadian directory combines Parks Canada with example provincial parks", a
 
   try {
     const response = createResponse();
-    await canadaCampgroundsHandler({ method: "GET", query: { source: "all", province: "AB", limit: "20" } }, response);
+    await canadaCampgroundsHandler({ method: "GET", query: { source: "all", province: "AB", limit: "1500" } }, response);
     assert.equal(response.statusCode, 200);
     assert.equal(response.body.mode, "open-data");
-    assert.equal(response.body.pagination.total, 4);
-    assert.deepEqual(response.body.facilities.map((record) => record.source).sort(), ["federal", "federal", "provincial", "provincial"]);
+    assert.equal(response.body.facilities.filter((record) => record.source === "federal").length, 2);
     assert.equal(response.body.facilities.find((record) => record.source === "federal").officialRecord, true);
     assert.equal(response.body.facilities.find((record) => record.name === "Federal Campground Without URL").province, "AB");
-    assert.equal(response.body.facilities.find((record) => record.source === "provincial").curatedFallback, true);
+    assert.ok(response.body.facilities.filter((record) => record.source !== "federal").every((record) => record.communityMaintained && !record.officialRecord));
     assert.match(response.body.notice, /This list is partial/);
   } finally {
     globalThis.fetch = previousFetch;
   }
 });
 
-test("Canadian directory falls back to example parks when the provincial list is unavailable", async () => {
+test("Canadian directory says so when the BC Parks list is unavailable and shows only volunteer-mapped places", async () => {
   const previousFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
     if (String(url).includes("services2.arcgis.com")) return { ok: true, json: async () => ({ features: [] }) };
@@ -932,8 +931,8 @@ test("Canadian directory falls back to example parks when the provincial list is
     assert.equal(response.statusCode, 200);
     assert.equal(response.body.mode, "partial-open-data");
     assert.ok(response.body.facilities.length >= 2);
-    assert.equal(response.body.facilities.every((record) => record.curatedFallback && record.province === "BC"), true);
-    assert.ok(response.body.coverage.curatedProvincialCounts.BC >= 2);
+    assert.equal(response.body.facilities.every((record) => record.communityMaintained && record.province === "BC"), true);
+    assert.match(response.body.warnings.join(" "), /BC Parks/);
     assert.match(response.body.notice, /This list is partial/);
   } finally {
     globalThis.fetch = previousFetch;

@@ -41,12 +41,16 @@ for (const state of ["WA", "MI"]) {
   });
 }
 
-await expectJson("/api/canada-campgrounds?source=provincial&province=NS&limit=1", (body) => {
-  if (body.pagination?.total < 10 || !body.facilities?.[0]?.officialRecord) throw new Error("The Nova Scotia list is unavailable.");
+await expectJson("/api/canada-campgrounds?source=provincial&province=NS&limit=500", (body) => {
+  if (body.pagination?.total < 10 || !body.facilities?.some((record) => record.officialRecord)) throw new Error("The Nova Scotia list is unavailable.");
 });
 
 await expectJson("/api/canada-campgrounds?source=provincial&province=QC&limit=1", (body) => {
   if (!(body.pagination?.total > 900)) throw new Error("The Quebec list is missing.");
+});
+
+await expectJson("/api/canada-campgrounds?source=provincial&province=ON&limit=1", (body) => {
+  if (!(body.pagination?.total > 100)) throw new Error("The OpenStreetMap list for Ontario is missing.");
 });
 
 await expectJson("/api/canada-campgrounds?source=federal&limit=1", (body) => {
@@ -56,8 +60,8 @@ await expectJson("/api/canada-campgrounds?source=federal&limit=1", (body) => {
   if (provinces.some((province) => Number(coverageCounts[province] || 0) < 1)) throw new Error("The bundled provincial and territorial coverage has a regional gap.");
 });
 
-await expectJson("/api/canada-campgrounds?source=provincial&province=BC&limit=1", (body) => {
-  if (!body.facilities?.length || body.facilities.some((record) => record.source !== "provincial" || record.province !== "BC")) throw new Error("The provincial campground directory is unavailable.");
+await expectJson("/api/canada-campgrounds?source=provincial&province=BC&limit=1500", (body) => {
+  if (!body.facilities?.length || !body.facilities.some((record) => record.officialRecord) || body.facilities.some((record) => record.province !== "BC")) throw new Error("The provincial campground directory is unavailable.");
   if (body.coverage?.partial !== true) throw new Error("The provincial coverage disclosure is missing.");
 });
 
