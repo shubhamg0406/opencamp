@@ -1,6 +1,6 @@
 // © OpenStreetMap contributors, Overture Maps Foundation. Overture release 2026-12-16.0.
 // This file is a database under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence.
-// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, provincial.
+// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, 1 for provincial or 2 for Parks Canada.
 export default [
 ["osm-n6736769388","11 Mile Campground",63.96884,-139.27535,"Yukon Parks","https://yukon.ca/en/ridge-road-heritage-trail",1],
 ["osm-w1408195369","Aishihik Lake Campground",61.1963,-136.99811,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/aishihik-lake-campground",1],
@@ -23,9 +23,9 @@ export default [
 ["osm-n5880251619","Grizzly Lake Campground",64.42631,-138.46333,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/tombstone-territorial-park-grizzly-lake-campground",1],
 ["osm-w159130949","Hot Springs Campground & Resort Suites",60.87921,-135.3551,"","https://yukoncampground.com",0],
 ["osm-n2605612870","Johnson Lake Campground",62.20716,-133.38438,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/johnson-lake-campground",1],
+["osm-w1494390834","Kathleen Lake Campground",60.57721,-137.20857,"Parks Canada","https://parks.canada.ca/pn-np/yt/kluane/visit/services/kathleen#camping",2],
 ["osm-w1094279563","Klondike River Campground",64.05233,-139.1125,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/klondike-river-campground",1],
 ["osm-n6814462818","Kusawa Lake Campground North",60.58564,-136.14506,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/kusawa-lake-campground",1],
-["osm-n9414360446","Kuvluraq (Simpson Point)",69.56874,-138.92008,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/parks-and-protected-areas/herschel-island-qikiqtaruk-territorial",1],
 ["osm-w1294890337","Lake Creek Campground",61.8543,-140.15002,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/lake-creek",1],
 ["osm-n253326477","Lake Laberge Campground",61.07643,-135.19823,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/lake-laberge-campground",1],
 ["osm-n2620580230","Lapie Canyon Campground",61.98228,-132.60191,"Yukon Parks","https://yukon.ca/en/outdoor-recreation-and-wildlife/camping/site/lapie-canyon-campground",1],

@@ -1,9 +1,8 @@
 // © OpenStreetMap contributors, Overture Maps Foundation. Overture release 2026-12-16.0.
 // This file is a database under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence.
-// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, provincial.
+// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, 1 for provincial or 2 for Parks Canada.
 export default [
 ["osm-w91939605","Adam Lake Campground",49.04399,-100.0651,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/western/turtle.html",1],
-["osm-w934791924","Anglican Memorial Camp",50.67193,-100.04747,"","https://anglicanmemorialcamp.com/",0],
 ["osm-w1128095813","Aspen Grove Campground",49.77136,-100.75195,"","https://aspengrovecampground.ca/",0],
 ["osm-w835164502","Birds Hill Provincial Park",50.00305,-96.87968,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/central/birds.html",1],
 ["osm-w496378236","Black Lake Campground",50.67264,-95.38025,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/eastern/nopiming.html",1],
@@ -16,8 +15,6 @@ export default [
 ["osm-w436739138","Cook Falls Campground",49.97525,-95.99014,"","",0],
 ["osm-r21405339","Cottonwood Campground",49.62529,-98.7025,"","",0],
 ["osm-w1127610719","Cripple Creek Campground",49.6601,-96.32677,"","https://cripplecreekcampground.com/",0],
-["osm-w723818601","Culture Camp",50.28917,-101.16118,"","",0],
-["osm-w143292536","Dauphin's Countryfest Campground",51.04423,-100.07591,"","https://countryfest.ca/tickets/camping",0],
 ["osm-w181965879","Deleau-Sifton Centennial Park",49.58053,-100.56857,"","",0],
 ["osm-w934369716","Ed-Venture Bay Campground",50.54079,-100.1771,"","",0],
 ["osm-w496378250","English Brook Campground",51.13008,-96.17147,"Bissett Development Corporation","",0],
@@ -27,7 +24,6 @@ export default [
 ["osm-n13998676697","George Phelps Flag Park & Lions Park Campground",50.66669,-100.81059,"","https://www.rossburncdc.ca/camping/",0],
 ["osm-w197118936","Grand Beach Campground",50.56714,-96.58958,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/pdf/maps/2012_campground_maps/grand_beach_activities.pdf",1],
 ["osm-w291999734","Great Woods Park",50.08063,-96.46924,"","http://www.greatwoodspark.com/",0],
-["osm-w77588552","Grey Owl Estates Cabin Area",50.64479,-99.98195,"","https://www.greyowlestates.ca/",0],
 ["osm-w295951486","Gull Harbour Campground",51.19412,-96.62904,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/central/hecla.html",1],
 ["osm-n1140898146","Gyles Provincial Campground",54.52876,-101.09878,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/northwest/grass.html",1],
 ["osm-w105686671","Happyland Campground",49.40147,-99.62295,"Rural Municipality of Prairie Lakes","https://www.rmofprairielakes.ca",0],
@@ -41,7 +37,6 @@ export default [
 ["osm-w496378252","Manigotagan Campground",51.10102,-96.28502,"Manigotagan Community Development Corporation","",0],
 ["osm-n1542731726","Manipogo Campground",51.51987,-99.54951,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/western/manipogo.html",1],
 ["osm-w1423363353","Mantago Bay RV Park & Campground",51.13353,-96.35195,"","https://www.mantagobaycampground.com/",0],
-["osm-n2449503858","Maskwa Project",50.56137,-96.0516,"","https://www.maskwaproject.org/",0],
 ["osm-w365446715","Max Lake Campground",49.07057,-100.1454,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/western/turtle.html",1],
 ["osm-w865008586","Onanole RV Park & Campground",50.64796,-99.91771,"","https://www.campingmanitoba.com/",0],
 ["osm-w120759650","Opapiskaw Campground",50.16968,-95.69678,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/eastern/whiteshell.html",1],
@@ -57,11 +52,9 @@ export default [
 ["osm-w878934753","Sandy Lake Lions Campground",50.52372,-100.16488,"Sandy Lake Lions Club","",0],
 ["osm-w934482526","Sandy Lake Motel & Campground",50.5252,-100.17134,"","https://www.sandylakemotelandcampground.com/campground",0],
 ["osm-n919162192","Shallow Point Campground",50.48844,-98.00987,"Pfund Family","https://shallowpointcampground.com/",0],
-["osm-w1346996521","Spawn Camp",53.98598,-101.17182,"","",0],
 ["osm-w77588439","Sportsman's RV Park",50.64153,-99.97223,"","https://www.sportsmanspark.ca/stay/",0],
 ["osm-n11702981516","Stanley Park RV",49.14508,-98.19687,"Rural Municipality of Stanley","https://rmofstanley.ca/stanley-park",0],
 ["osm-w696512975","Stephenfield Lake Resort Inc",49.51457,-98.30195,"","https://stephenfieldlakeresort.com/",0],
-["osm-r14518066","Tim Horton Camp Whiteshell",50.13706,-95.8752,"","",0],
 ["osm-n2621814735","Tulibi Falls",50.47918,-95.2653,"Manitoba Parks","https://www.gov.mb.ca/sd/parks/park-maps-and-locations/eastern/nopiming.html",1],
 ["osm-n9893551284","Victoria Park Campground",49.61265,-100.25745,"","https://sourismanitoba.com/victoria-park-campground",0],
 ["osm-w166784240","Virden Lions Park Campground",49.84042,-100.92516,"","",0],

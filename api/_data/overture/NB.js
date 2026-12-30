@@ -1,11 +1,10 @@
 // © OpenStreetMap contributors, Overture Maps Foundation. Overture release 2026-12-16.0.
 // This file is a database under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence.
-// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, provincial.
+// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, 1 for provincial or 2 for Parks Canada.
 export default [
 ["osm-n11933983269","Baird's Campground",46.71196,-67.71687,"","https://bairdscampground.ca",0],
 ["osm-w711144519","Blue Heron Camping",48.01599,-66.37228,"","https://www.campingheronbleu.com/",0],
 ["osm-w1018865893","Bouctouche Baie Chalets et Camping",46.5422,-64.71014,"","",0],
-["osm-w1458184619","Cains River Campsite Cluster",46.55099,-65.76671,"","",0],
 ["osm-w109781906","Cambridge Narrows Campground",45.8205,-65.95804,"Ricci Archibald","https://cambridgenarrowscampground.ca",0],
 ["osm-w319789628","Camper's City",46.13382,-64.82732,"","",0],
 ["osm-w1018930230","Camping Beauséjour",46.20654,-64.50031,"","https://campingbeausejour.ca/",0],
@@ -20,7 +19,6 @@ export default [
 ["osm-w517353582","Camping Oceanic",46.21661,-64.50351,"","https://oceaniccamping.com",0],
 ["osm-w1187420086","Camping Pokemouche",47.66222,-64.86919,"","https://campingpokemouche.com",0],
 ["osm-w1369766850","Camping Val-Comeau",47.47263,-64.87339,"","http://camping-valcomeau.sn2000.nb.ca",0],
-["osm-w1136751261","Cannontown Campground",45.59267,-64.95493,"","",0],
 ["osm-w1018865896","Chez les Maury Camping",46.53538,-64.69802,"","",0],
 ["osm-w1198119073","Crystal Beach Campground",45.36595,-66.21504,"","https://mycrystalbeachnb.com/",0],
 ["osm-w408812820","De la République Provincial Park",47.44261,-68.39641,"Parks New Brunswick","https://www.tourismnewbrunswick.ca/Products/Parks/delaRepubliqueProvincialPark.aspx",1],
@@ -35,9 +33,7 @@ export default [
 ["osm-w390728683","Hole-in-the-Wall Park & Campground",44.77327,-66.74318,"","",0],
 ["osm-w165122278","Jacquet River Campground",47.91916,-65.9879,"","https://belledune.com/jacquet-river-campground/",0],
 ["osm-w564461944","Kiwanis Oceanfront Camping",45.07054,-67.03963,"","",0],
-["osm-w493745266","Lakeview Campground",45.66109,-65.1412,"","",0],
 ["osm-w469436112","Mactaquac Provincial Park Campground",45.95298,-66.88466,"Parks New Brunswick","",1],
-["osm-w871559029","Makeba Restaurant Camp Ground",46.69774,-64.87646,"","",0],
 ["osm-w757870878","McAdam Campground",45.59999,-67.33891,"","",0],
 ["osm-w109783345","Mic Mac Tent & Trailer",45.82697,-65.9438,"","https://micmactrailerpark.ca/",0],
 ["osm-w1369709241","Miramichi Treehouse & Camping Adventures",46.97869,-65.32011,"","https://www.campingmiramichi.com",0],
@@ -65,7 +61,6 @@ export default [
 ["osm-w1326137371","River's Edge Campground",46.13362,-66.61287,"","",0],
 ["osm-w429002479","Riverside Campground",45.50812,-66.04774,"","",0],
 ["osm-w176409413","Rockwood Park Campground",45.29219,-66.05095,"","https://www.rockwoodparkcampground.com",0],
-["osm-w1458187578","Salmon Brook Campsite Cluster",46.63755,-65.63714,"","",0],
 ["osm-n899061413","Scott Brook Provincial Park",45.48928,-67.50284,"St. Croix International Waterway Comission","https://www.stcroix.org/",0],
 ["osm-w1289100504","Seaside Campground",45.35183,-65.54035,"","https://seasidepark.ca",0],
 ["osm-w364217052","Sipu Campsite",46.80329,-64.99649,"","",0],

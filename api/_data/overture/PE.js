@@ -1,11 +1,12 @@
 // © OpenStreetMap contributors, Overture Maps Foundation. Overture release 2026-12-16.0.
 // This file is a database under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence.
-// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, provincial.
+// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, 1 for provincial or 2 for Parks Canada.
 export default [
 ["osm-w164415375","Bayside Travel Park",46.4023,-63.23865,"","",0],
 ["osm-w348019148","Brudenell River Campground",46.19987,-62.57765,"","",0],
 ["osm-w1136768608","Cabot Beach Campground",46.55811,-63.70902,"","",0],
 ["osm-w1088243052","Campbell's Cove Campground",46.47903,-62.13948,"","",0],
+["osm-w347741206","Cavendish Campground",46.49794,-63.4077,"Parks Canada","https://parks.canada.ca/pn-np/pe/pei-ipe/activ/camping/cavendish",2],
 ["osm-w362385968","Cedar Dunes Provincial Park",46.61892,-64.38116,"PEI Provincial Parks","",1],
 ["osm-w1088035014","Four Seasons Campground and Guesthouse",46.3814,-63.29169,"","",0],
 ["osm-w648978984","Green Park Campground",46.59179,-63.89296,"","",0],
@@ -20,6 +21,7 @@ export default [
 ["osm-w1088166820","Seal Cove Campground",46.04624,-62.5239,"","",0],
 ["osm-w1088166813","Somers By the Beach Campground",46.02322,-62.55965,"","",0],
 ["osm-w200521235","St Peters Campground",46.41557,-62.59913,"","",0],
+["osm-w347769977","Stanhope Campground",46.42162,-63.11098,"Parks Canada","",2],
 ["osm-w1088166799","Summer Winds Cottages & Campground",46.20037,-62.52885,"","",0],
 ["osm-w164390434","Sunset Campground",46.47751,-63.4093,"","",0],
 ["osm-w466131364","Twin Shores Camping Area",46.56272,-63.66643,"","https://www.twinshores.com/",0],

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import canadaCampgroundsHandler from "../api/canada-campgrounds.js";
 import usCampgroundsHandler from "../api/us-campgrounds.js";
 import { addCommunityPlaces, COMMUNITY_REGIONS, communityPlaces, mergePlaces, PLACE_LISTS } from "../api/_providers/place-lists.js";
+import { canadaDirectoryFallback } from "../src/data/directoryCampgrounds.js";
+import { officialCheck } from "../src/lib/officialBooking.js";
 import { LISTED_STATES } from "../src/lib/placeLists.js";
 import { group, reasonToSkip } from "../scripts/build-overture-lists.mjs";
 import { quebecRecords } from "../scripts/build-quebec-list.mjs";
@@ -91,6 +93,46 @@ test("volunteer-mapped places are marked as such, and official places win", asyn
     place("Test Lake Campground", 45.05), place("Next Door Tents", 45.002), place("Test Lake Campground", 46), place("Far Camp", 45.05),
   ]);
   assert.deepEqual(joined.map(({ name, latitude }) => [name, latitude]), [["Test Lake Provincial Park", 45], ["Test Lake Campground", 46], ["Far Camp", 45.05]]);
+});
+
+// The first public release (6f1193a) showed these hand-picked places wherever no official list existed.
+// Each must still be there, or its replacement under another name.
+const REPLACED_BY = {
+  "ca-nb-mactaquac": "Mactaquac Provincial Park Campground",
+  "ca-qc-oka": "Parc National d'Oka",
+  "ca-qc-mont-tremblant": "Parc National du Mont-Tremblant",
+};
+test("no hand-picked place from the first release is lost", async () => {
+  const known = new Set(["AB", "MB", "NB", "NL", "NT", "NU", "ON", "PE", "QC", "SK", "YT"]);
+  // Parks Canada's live list holds the national park examples in the other provinces.
+  const federalHere = new Set(["PE", "SK", "NT", "YT"]);
+  for (const province of known) {
+    const { body } = await call(canadaCampgroundsHandler, { source: "provincial", province, limit: "1500" }, () => ({ features: [] }));
+    const names = body.facilities.map(({ name }) => name);
+    const expected = canadaDirectoryFallback.filter((record) => record.province === province && (record.source === "provincial" || federalHere.has(province)));
+    for (const { id, name, parent } of expected) {
+      const words = (value) => value.toLowerCase().replace(/\b(provincial|territorial|park|campgrounds?)\b/g, "").replace(/\s+/g, " ").trim();
+      const found = names.some((other) => other.includes(REPLACED_BY[id] || "\0") || [words(name), words(parent)].includes(words(other)));
+      assert.ok(found, `${province}: ${name} is missing`);
+    }
+  }
+});
+
+test("national park campgrounds fill in only where Parks Canada's list has none, and open its booking search", async () => {
+  const parks = [];
+  for (const region of COMMUNITY_REGIONS) parks.push(...(await communityPlaces(region)).filter(({ source }) => source === "canada-federal").map((record) => ({ ...record, province: region })));
+  assert.deepEqual([...new Set(parks.map(({ province }) => province))].sort(), ["PE", "SK", "YT"]);
+  assert.ok(parks.some(({ name }) => name === "Cavendish Campground"));
+  for (const record of parks) {
+    assert.equal(record.officialRecord, false);
+    assert.equal(new URL(officialCheck(record).url).hostname, "reservation.pc.gc.ca");
+  }
+  for (const source of ["all", "federal", "provincial"]) {
+    const { body } = await call(canadaCampgroundsHandler, { source, province: "PE", limit: "1500" }, () => ({ features: [] }));
+    assert.ok(body.facilities.some(({ name }) => name === "Cavendish Campground"), source);
+  }
+  const newfoundland = await communityPlaces("NL");
+  assert.ok(!newfoundland.some(({ name }) => /Berry Hill|Green Point|Shallow Bay/.test(name)));
 });
 
 test("every bundled OpenStreetMap record is named, placed and unique", async () => {

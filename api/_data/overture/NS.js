@@ -1,6 +1,6 @@
 // © OpenStreetMap contributors, Overture Maps Foundation. Overture release 2026-12-16.0.
 // This file is a database under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence.
-// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, provincial.
+// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, 1 for provincial or 2 for Parks Canada.
 export default [
 ["osm-w224043373","Adventures East Campground",46.08528,-60.85607,"","https://www.adventures-east.com/",0],
 ["osm-w117683126","Ainslie Village Campground",46.05087,-61.10778,"","https://ainslievillage.com/",0],
@@ -14,7 +14,6 @@ export default [
 ["osm-w224042700","Bras d'Or Lakes Campground",46.07922,-60.81962,"","https://brasdorlakescampground.com/",0],
 ["osm-w1316521179","Breezy Petals",45.08054,-63.5318,"","https://www.breezypetals.com/",0],
 ["osm-w98554035","Camper's Haven Campground",43.8294,-66.0408,"","https://www.campershavencampground.com/",0],
-["osm-w116983043","Ceilidh's Variety",46.70619,-60.36192,"","",0],
 ["osm-w1301038782","Clyde Farm Campground",43.72067,-65.53079,"","https://clydefarmcampground.com/",0],
 ["osm-w159581069","Driftwood Tent & Trailer Park",46.23514,-60.30015,"","",0],
 ["osm-n4983701673","Dunromin Campground",44.75919,-65.50842,"","https://www.dunromincampground.ca/",0],
@@ -36,7 +35,7 @@ export default [
 ["osm-r11772225","Land of Evangeline Camping Resort",45.13554,-64.31724,"","https://evangelinecampground.wordpress.com/",0],
 ["osm-n3498105397","Lansdowne Outdoor Recreational Development Association",45.43152,-62.81637,"Dave Leese","http://www.lorda.org",0],
 ["osm-w557523453","Little Bear Campground",45.93321,-60.29664,"Two Rivers Wildlife Park","https://www.tworiverspark.ca/overnight-camping",0],
-["osm-w1092951911","Loch Lomond",45.8016,-64.2023,"m","https://www.lochlomondrvpark.com/",0],
+["osm-w1092951911","Loch Lomond",45.8016,-64.2023,"","https://www.lochlomondrvpark.com/",0],
 ["osm-n5541781722","Lockeport Campground & Cottages",43.71819,-65.11898,"","https://lockeportcampground.ca/",0],
 ["osm-w345337276","Look Off Family Camping Park",45.20101,-64.40902,"","https://lookoffcamping.com/",0],
 ["osm-n13960728601","Lunenburg Little Lake",44.37809,-64.36501,"","https://littlelakefamilycampground.ca/",0],

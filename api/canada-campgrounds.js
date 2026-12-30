@@ -1,6 +1,6 @@
 import { canadaDirectoryFallback } from "../src/data/directoryCampgrounds.js";
 import { fetchParksCanadaPlaces } from "./_providers/parks-canada-places.js";
-import { addCommunityPlaces, COMMUNITY_REGIONS, communityPlaces, mergePlaces, officialPlaces, OVERTURE_RELEASE, PLACE_LISTS } from "./_providers/place-lists.js";
+import { addCommunityPlaces, COMMUNITY_REGIONS, communityPlaces, mergePlaces, missingExamples, officialPlaces, OVERTURE_RELEASE, PLACE_LISTS } from "./_providers/place-lists.js";
 import { adaptEdgeRequest, hasNodeResponse } from "./_providers/edge-response.js";
 
 export const config = { runtime: "edge", regions: ["yul1"] };
@@ -40,7 +40,7 @@ export default async function handler(request, response) {
 
   // "other" is only the volunteer-mapped places, for screens that already hold the official ones.
   const wantsProvincial = source !== "federal" && PROVINCES.includes(province);
-  const hasCommunity = wantsProvincial && COMMUNITY_REGIONS.includes(province);
+  const hasCommunity = COMMUNITY_REGIONS.includes(province);
   // Volunteers map national parks too, so the Parks Canada list is needed to leave those out.
   const wantsFederal = ["all", "federal"].includes(source) || hasCommunity;
   const [federal, provincial, community] = await Promise.all([
@@ -49,15 +49,21 @@ export default async function handler(request, response) {
     hasCommunity ? communityPlaces(province) : [],
   ]);
   const warnings = [...federal.warnings, ...provincial.warnings];
-  // Without any list, a few parks picked by hand stand in, marked as such.
-  const examples = wantsProvincial && !hasCommunity && !provincial.lists.some((list) => list.length)
-    ? canadaDirectoryFallback
-      .filter((record) => record.source === "provincial" && record.province === province)
+  const official = mergePlaces([federal.records.filter((record) => !province || record.province === province), ...provincial.lists.map((list) => list.map((record) => ({ ...record, province })))]);
+  const listed = addCommunityPlaces(official, community.map((record) => ({ ...record, province })));
+  // A few parks picked by hand stay until a list has them, marked as such.
+  const examples = wantsProvincial && !provincial.lists.some((list) => list.length)
+    ? missingExamples(canadaDirectoryFallback.filter((record) => record.source === "provincial" && record.province === province), listed)
       .map((record) => ({ ...record, officialRecord: false, communityMaintained: false, curatedFallback: true }))
     : [];
-  const official = mergePlaces([federal.records.filter((record) => !province || record.province === province), ...provincial.lists.map((list) => list.map((record) => ({ ...record, province }))), examples]);
-  const records = addCommunityPlaces(official, community.map((record) => ({ ...record, province })))
-    .filter((record) => (source === "provincial" ? record.source !== "federal" : source !== "other" || record.communityMaintained));
+  const wanted = {
+    all: () => true,
+    federal: (record) => ["federal", "canada-federal"].includes(record.source),
+    // Volunteers' Parks Canada places stay in: they are only there when Parks Canada's own list has none.
+    provincial: (record) => record.source !== "federal",
+    other: (record) => record.communityMaintained,
+  }[source];
+  const records = [...listed, ...examples].filter(wanted);
   const filtered = records
     .filter((record) => !query || [record.name, record.parent, record.organization, record.province].join(" ").toLocaleLowerCase("en-CA").includes(query))
     .sort((first, second) => first.name.localeCompare(second.name, "en-CA"));
@@ -79,7 +85,7 @@ export default async function handler(request, response) {
       curatedProvincialCounts: CURATED_PROVINCIAL_COUNTS,
     },
     requiresProvinceForProvincial: !province && source !== "federal",
-    notice: examples.length
+    notice: examples.length && !hasCommunity
       ? "This list is partial. OpenCamp has no list for this province or territory, so it shows only a few of its parks. Use the operator's own site for the rest. Nothing here shows live availability."
       : province === "QC"
         ? "Places come from Parks Canada and the Quebec tourism ministry's list of registered campgrounds, saved December 29, 2026. It includes private and municipal campgrounds. Nothing here shows live availability, so verify details with the operator."

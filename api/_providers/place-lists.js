@@ -138,15 +138,15 @@ export const COMMUNITY_REGIONS = Object.keys(COMMUNITY_LISTS);
 
 export async function communityPlaces(region) {
   if (!COMMUNITY_LISTS[region]) return [];
-  return (await COMMUNITY_LISTS[region]()).default.map(([id, name, latitude, longitude, operator, website, provincial]) => ({
+  return (await COMMUNITY_LISTS[region]()).default.map(([id, name, latitude, longitude, operator, website, kind]) => ({
     id,
     name,
-    parent: provincial ? `${operator} · from OpenStreetMap` : "Mapped by OpenStreetMap volunteers",
+    parent: kind ? `${operator} · from OpenStreetMap` : "Mapped by OpenStreetMap volunteers",
     organization: operator || "OpenStreetMap",
     officialUrl: website,
     latitude,
     longitude,
-    source: provincial ? "provincial" : "other",
+    source: ["other", "provincial", "canada-federal"][kind],
     officialRecord: false,
     communityMaintained: true,
   }));
@@ -186,6 +186,12 @@ export function addCommunityPlaces(official, community) {
     const [one, two] = [plainName(record.name), plainName(other.name)];
     return apart < 0.5 || one === two || (Math.min(one.length, two.length) > 4 && (one.startsWith(`${two} `) || two.startsWith(`${one} `)));
   }))];
+}
+
+/** The hand-picked parks that no list has, by name or park, so a new list never loses one. */
+export function missingExamples(examples, records) {
+  const listed = new Set(records.map(({ name }) => plainName(name)));
+  return examples.filter(({ name, parent }) => !listed.has(plainName(name)) && !listed.has(plainName(parent)));
 }
 
 /** Every official list for one region. A list that fails is reported, never passed off as empty. */

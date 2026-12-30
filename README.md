@@ -31,7 +31,7 @@ OpenCamp is a zero-cost, desktop-first hobby web app for exploring public campgr
 - Area pages ("Camping near Banff") for 26 destinations in Canada and the U.S.
 - Vercel endpoints for official RIDB campground metadata, hosted watch storage, and email confirmations
 - A cached map endpoint that paginates the official RIDB campground catalog and adds Parks Canada and BC Parks coordinates
-- A Canada directory from Parks Canada, BC Parks, Nova Scotia and Quebec lists, with OpenStreetMap places elsewhere, with a few example parks elsewhere and a plain note that the list is partial
+- A Canada directory from Parks Canada, BC Parks, Nova Scotia and Quebec lists, with OpenStreetMap places elsewhere, a few example parks where neither has them, and a plain note that the list is partial
 - State park campgrounds from Washington's and Michigan's own open data
 - A safe integration-status endpoint that never exposes keys
 - Vercel static deployment configuration
@@ -85,11 +85,11 @@ No live OpenStreetMap search runs. Government lists are read when someone asks f
 
 | Region | Source | Campground places on December 29, 2026 |
 | --- | --- | --- |
-| Canada, federal | Parks Canada open data | Every province with a national park campground in the layer |
+| Canada, federal | Parks Canada open data | Every province with a national park campground in the layer. It has none for Prince Edward Island, Saskatchewan, the Northwest Territories and Yukon |
 | British Columbia | BC Parks catalogue and park coordinates | 467 |
 | Nova Scotia | Provincial open data, camping parks only | 20 |
 | Quebec | [Tourism ministry's list](https://www.donneesquebec.ca/recherche/dataset/sit-quebec-campings), saved copy in `api/_data` | 1021, private and municipal included |
-| Canada except Quebec and Nunavut | OpenStreetMap through [Overture Maps](https://overturemaps.org/), saved copy in `api/_data/overture`, marked "OpenStreetMap" | 1,677 in 11 provinces and territories, before official duplicates are removed |
+| Canada except Quebec and Nunavut | OpenStreetMap through [Overture Maps](https://overturemaps.org/), saved copy in `api/_data/overture`, marked "OpenStreetMap" | 1,587 in 11 provinces and territories, before official duplicates are removed |
 | Nunavut | None that OpenCamp can use yet | 3 example parks, marked "Example" |
 | Washington | State Parks campsite layer, grouped by park | 74 |
 | Michigan | DNR recreation search points, campgrounds only | 312 |
@@ -125,7 +125,7 @@ This is a manual step, one province at a time. Overture's files are about 33 GB,
 5. Join the rows into one file, then run `node scripts/trim-overture-rows.mjs <rows.json> <borders folder> <trimmed.json>` and `node scripts/build-overture-lists.mjs <trimmed.json> <release>`. Joining matters: the last script writes only the provinces it is given.
 6. Change the release in `src/App.jsx`, `api/_providers/place-lists.js` and this page.
 
-Left out: unnamed, private, closed, group-only and backcountry sites, single pitches, places run by Parks Canada, and points with nothing but a name. Rows within 500 metres of a provincial border are dropped unless their address settles it. The outlines are from Statistics Canada, 2021 Census digital boundary files, and don't ship with the app.
+Left out: unnamed, private, closed, group-only and backcountry sites, single pitches, children's, church and event camps, and points with nothing but a name. Parks Canada places are left out too, except the drive-in ones in Prince Edward Island, Saskatchewan and Yukon, which its own list lacks. Places that a rule couldn't judge are listed one by one in `REVIEWED_OUT` in `scripts/build-overture-lists.mjs`. Rows within 500 metres of a provincial border are dropped unless their address settles it. The outlines are from Statistics Canada, 2021 Census digital boundary files, and don't ship with the app.
 
 To add a source, append an entry to `PLACE_LISTS` in `api/_providers/place-lists.js`. Earlier entries win when two lists hold the same place, so official lists go first. A new U.S. state also goes in `src/lib/placeLists.js`.
 

@@ -1199,7 +1199,7 @@ function ListView({
           {stateParks && <h3 className="state-parks-heading">Federal campgrounds</h3>}
           {canadian && !nearPoint && <PlaceChoices province={stateFilter} setPlace={near.setSlug} locateMe={near.locateMe} />}
           {canadian && unapplied.length > 0 && <p className="nearby-warning">Not applied to these places: {unapplied.join(", ")}. Set {unapplied.length === 1 ? "it" : "them"} on the official site.</p>}
-          {canadian && places.some((place) => place.curated) && <p className="area-note">This list is partial. It includes only a few provincial or territorial campgrounds, so use the official sites above for the others.</p>}
+          {canadian && places.some((place) => place.curated) && !placeRecords.some((place) => place.mapped && place.state === stateFilter) && <p className="area-note">This list is partial. It includes only a few provincial or territorial campgrounds, so use the official sites above for the others.</p>}
           {canadian && places.some((place) => place.mapped) && <p className="area-note">This list is partial. Some places were mapped by OpenStreetMap volunteers and can be out of date or missing, so confirm with the operator.</p>}
           {canadian && nearPoint && !places.length && <p className="area-note">No campgrounds in the directory within {near.radius} miles match. Try a longer distance, or use the booking sites above.</p>}
           {!scanReady || status === "error" ? (
@@ -2575,7 +2575,7 @@ function DetailView({ alerts, campground, allCampgrounds, navigate, openDetails,
 
 function DirectoryRow({ record, country }) {
   const check = useOfficialCheck(record);
-  const badge = record.curatedFallback ? "Example" : record.communityMaintained ? "OpenStreetMap" : ["provincial", "state", "other"].includes(record.source) ? record.officialRecord ? record.organization : "Example" : country === "CA" ? "Parks Canada" : "RIDB";
+  const badge = record.curatedFallback ? "Example" : record.communityMaintained ? "OpenStreetMap" : ["provincial", "bc-parks", "state", "other"].includes(record.source) ? record.officialRecord ? record.organization : "Example" : country === "CA" ? "Parks Canada" : "RIDB";
   return (
     <div className="directory-row">
       {/* Some registered campgrounds have no website. */}

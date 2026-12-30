@@ -1,9 +1,7 @@
 // © OpenStreetMap contributors, Overture Maps Foundation. Overture release 2026-12-16.0.
 // This file is a database under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), not this project's MIT licence.
-// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, provincial.
+// Written by scripts/build-overture-lists.mjs; don't edit by hand. Columns: id, name, latitude, longitude, operator, website, 1 for provincial or 2 for Parks Canada.
 export default [
-["osm-w1032399789","Aurora Village",62.53356,-114.20157,"","https://www.auroravillage.com/",0],
-["osm-w964797639","B.Dene Adventures",62.41615,-114.28998,"","https://bdene.com/",0],
 ["osm-n2605636382","Blackstone Park Campground",61.10179,-122.87872,"NWT Parks","http://www.nwtparks.ca/explore/liard-trail/blackstone",1],
 ["osm-w361498607","Fort Providence Territorial Park",61.32812,-117.6158,"NWT Parks","https://www.nwtparks.ca/find-a-park/fort-providence-territorial-park",1],
 ["osm-n2605647939","Fort Simpson",61.85644,-121.34364,"NWT Parks","http://www.nwtparks.ca/explore/heritage-route/fort-simpson-0",1],
